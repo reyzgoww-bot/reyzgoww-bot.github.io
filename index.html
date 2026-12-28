@@ -507,4 +507,12 @@ function loop(){
 
 /* Controls */
 document.getElementById('startGame').addEventListener('click',startGame);
-document.getElementById('jump').addEventListener('pointerdo
+document.getElementById('jump').addEventListener('pointerdown',()=>{
+  if(player.ground){
+    player.vy=-9;
+    player.ground=false;
+  }
+});
+</script>
+</body>
+</html>
