@@ -2,389 +2,1008 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08090d">
-<title>GREY — Digital Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090c">
+<title>GREY — Obsidian X</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:#08090d;color:#eee;
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(ellipse at 20% 20%,#34394335,transparent 45%),
- radial-gradient(ellipse at 80% 70%,#252b3930,transparent 50%);
-}
-a{color:inherit;text-decoration:none}
-nav{
- position:fixed;top:0;width:100%;z-index:10;
- display:flex;justify-content:space-between;align-items:center;
- padding:20px 7%;
- background:#08090ddd;backdrop-filter:blur(15px);
- border-bottom:1px solid #ffffff16;
-}
-.logo{font-size:23px;font-weight:900;letter-spacing:6px}
-.navlinks{display:flex;gap:24px;font-size:11px;letter-spacing:2px;color:#aaa}
-.navlinks a:hover{color:white}
-section{padding:110px 8%;scroll-margin-top:65px}
-.hero{
- min-height:100vh;display:flex;flex-direction:column;
- justify-content:center;align-items:center;text-align:center;
- position:relative;overflow:hidden;
-}
-.hero:before{
- content:"";position:absolute;width:350px;height:350px;
- border:1px solid #ffffff16;border-radius:50%;
- box-shadow:0 0 100px #ffffff12;
- animation:rotate 18s linear infinite;
-}
-.hero h1{
- font-size:clamp(65px,15vw,145px);
- letter-spacing:15px;font-weight:900;
- background:linear-gradient(120deg,#fff,#777,#eee);
- -webkit-background-clip:text;color:transparent;
-}
-.hero p{color:#9298a5;letter-spacing:5px;font-size:11px}
-.hero .tag{margin-top:28px;color:#777;font-size:10px}
-.scroll{margin-top:65px;font-size:10px;letter-spacing:4px;color:#777}
-@keyframes rotate{to{transform:rotate(360deg)}}
-
-.heading{
- font-size:30px;letter-spacing:5px;margin-bottom:15px
-}
-.line{width:55px;height:2px;background:#aaa;margin-bottom:30px}
-.about p{max-width:650px;color:#999;line-height:1.9;font-size:14px}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:15px;margin-top:30px
-}
-.card{
- min-height:145px;padding:25px;
- background:linear-gradient(145deg,#191c24,#0e1016);
- border:1px solid #ffffff16;
- transition:.3s;display:flex;flex-direction:column;
- justify-content:space-between;
-}
-.card:hover{transform:translateY(-6px);border-color:#888}
-.card small{color:#777;letter-spacing:3px}
-.card h3{font-size:19px;letter-spacing:2px}
-.card p{font-size:12px;color:#888}
-.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
-.socials a{
- padding:15px 20px;border:1px solid #ffffff24;
- color:#aaa;font-size:12px;letter-spacing:2px;
-}
-.socials a:hover{background:#eee;color:#08090d}
-footer{
- padding:30px;text-align:center;border-top:1px solid #ffffff16;
- color:#666;font-size:10px;letter-spacing:3px
+:root {
+  --bg:#08090c;
+  --text:#f4f5f7;
+  --muted:#858b98;
+  --line:rgba(255,255,255,.12);
+  --glass:rgba(255,255,255,.045);
 }
 
-/* PIXEL GAME */
-#gaming{background:#0c0e14}
-.gamebox{
- max-width:650px;margin:35px auto 0;
- padding:20px;background:#10131b;
- border:1px solid #555;
- box-shadow:0 0 45px #ffffff0b;
- font-family:monospace;
-}
-.gamehead{display:flex;justify-content:space-between;
- font-size:12px;color:#aaa;margin-bottom:12px}
-canvas{
- width:100%;display:block;
- border:1px solid #555;
- background:#10131b;
- image-rendering:pixelated;
- touch-action:none;
-}
-#message{text-align:center;color:#aaa;font-size:12px;margin:18px 0}
-.gamebuttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.gamebuttons button,.controls button{
- background:#1b1e28;color:#eee;border:1px solid #666;
- padding:13px 22px;font-family:monospace;
- cursor:pointer;letter-spacing:2px;
-}
-.gamebuttons button:hover,.controls button:hover{background:#444}
-.controls{display:flex;justify-content:center;gap:12px;margin-top:15px}
-.controls button{width:75px;font-size:20px;padding:12px}
-.gamehint{text-align:center;color:#777;font-size:10px;margin-top:20px;line-height:1.8}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
 
-@media(max-width:600px){
- nav{padding:17px 5%}
- .logo{font-size:18px}
- .navlinks{gap:12px;font-size:9px}
- section{padding:90px 6%}
- .hero h1{letter-spacing:8px}
- .gamebox{padding:12px}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+button,a {font:inherit}
+
+/* BACKGROUND */
+
+#universe {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+.aurora {
+  position:fixed;
+  width:550px;
+  height:550px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:0;
+  animation:aurora 14s ease-in-out infinite alternate;
+}
+
+.aurora.a {background:#aebbd6;top:-300px;left:-200px}
+.aurora.b {background:#596b91;bottom:-350px;right:-200px;animation-delay:-7s}
+
+@keyframes aurora {
+  to {transform:translate(150px,120px) scale(1.2)}
+}
+
+.noise {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  opacity:.035;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+}
+
+/* LOADER */
+
+.loader {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#08090c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  transition:opacity .8s,visibility .8s;
+}
+
+.loader.hide {opacity:0;visibility:hidden}
+
+.loader-logo {
+  font-size:65px;
+  font-weight:900;
+  letter-spacing:15px;
+  background:linear-gradient(110deg,#fff,#666d7a,#fff);
+  background-size:200%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  animation:metal 2s linear infinite;
+}
+
+.loader-line {
+  width:130px;
+  height:1px;
+  background:#343944;
+  margin-top:25px;
+  overflow:hidden;
+}
+
+.loader-line:after {
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:#fff;
+  animation:loading 1.2s ease-in-out infinite;
+}
+
+@keyframes loading {
+  from {transform:translateX(-100%)}
+  to {transform:translateX(350%)}
+}
+
+@keyframes metal {
+  to {background-position:200% center}
+}
+
+/* HEADER */
+
+header {
+  position:relative;
+  z-index:10;
+  padding:28px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:6px;
+  color:#fff;
+}
+
+.brand span {color:#747c8c}
+
+.system {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#9298a5;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.system i {
+  width:6px;
+  height:6px;
+  background:#dce4f4;
+  border-radius:50%;
+  box-shadow:0 0 13px #dce4f4;
+  animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse {50%{opacity:.25}}
+
+/* NAV */
+
+.nav-wrap {
+  position:sticky;
+  top:14px;
+  z-index:50;
+  display:flex;
+  justify-content:center;
+  padding:0 15px;
+}
+
+nav {
+  display:flex;
+  padding:6px;
+  gap:4px;
+  border:1px solid var(--line);
+  border-radius:50px;
+  background:rgba(15,16,21,.8);
+  backdrop-filter:blur(25px);
+  box-shadow:0 15px 50px #0007;
+}
+
+nav button {
+  border:0;
+  background:transparent;
+  color:#858b98;
+  border-radius:40px;
+  padding:12px 20px;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.35s;
+}
+
+nav button.active,
+nav button:hover {
+  background:linear-gradient(135deg,#f8f8fa,#aeb4c1);
+  color:#101116;
+}
+
+/* GENERAL */
+
+main {
+  position:relative;
+  z-index:2;
+  width:min(1100px,88%);
+  margin:auto;
+}
+
+.page {
+  display:none;
+  animation:pageIn .7s ease both;
+}
+
+.page.active {display:block}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateY(25px);filter:blur(7px)}
+  to {opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+/* HERO */
+
+.hero {
+  min-height:79vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-label {
+  font-size:9px;
+  letter-spacing:7px;
+  color:#9ca2af;
+  margin-bottom:35px;
+  animation:fadeUp 1s .3s both;
+}
+
+.hero-title {
+  font-size:clamp(90px,19vw,210px);
+  font-weight:900;
+  letter-spacing:-.095em;
+  line-height:.8;
+  padding-right:.095em;
+  background:linear-gradient(
+    180deg,
+    #fff 0%,
+    #e5e7ec 22%,
+    #777e8b 48%,
+    #f9fafc 65%,
+    #6e7582 100%
+  );
+  background-size:100% 200%;
+  background-position:50% 0;
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 15px 35px #fff2);
+  animation:heroReveal 1.4s cubic-bezier(.2,.8,.2,1) both,
+            metal 7s linear infinite;
+}
+
+@keyframes heroReveal {
+  from {opacity:0;transform:scale(.8) translateY(40px);filter:blur(15px)}
+  to {opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
+}
+
+.hero-sub {
+  margin-top:37px;
+  color:#9ca2af;
+  font-size:10px;
+  letter-spacing:6px;
+  animation:fadeUp 1s .6s both;
+}
+
+.hero-rule {
+  margin-top:36px;
+  height:1px;
+  width:80px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  animation:rule 4s infinite;
+}
+
+@keyframes rule {50%{width:180px;opacity:.4}}
+
+.hero-bottom {
+  position:absolute;
+  bottom:30px;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  color:#777e8b;
+  font-size:8px;
+  letter-spacing:4px;
+}
+
+.hero-bottom:before,.hero-bottom:after {
+  content:"";
+  width:35px;
+  height:1px;
+  background:#555b68;
+}
+
+@keyframes fadeUp {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* SECTION HEADING */
+
+.heading {padding:85px 0 38px}
+
+.heading small {
+  color:#9299a8;
+  font-size:9px;
+  letter-spacing:5px;
+}
+
+.heading h2 {
+  font-size:clamp(42px,8vw,78px);
+  letter-spacing:-5px;
+  margin-top:12px;
+  font-weight:800;
+}
+
+.heading p {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:14px;
+  line-height:1.8;
+}
+
+/* CARDS */
+
+.glass {
+  border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.015));
+  backdrop-filter:blur(18px);
+  border-radius:23px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .4s,border-color .4s,box-shadow .4s;
+}
+
+.glass:hover {
+  border-color:rgba(255,255,255,.32);
+  box-shadow:0 25px 70px #0006;
+  transform:translateY(-6px);
+}
+
+.glass:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(115deg,transparent 30%,#ffffff0c 50%,transparent 70%);
+  transform:translateX(-120%);
+  transition:transform .8s;
+  pointer-events:none;
+}
+
+.glass:hover:after {transform:translateX(120%)}
+
+/* ABOUT */
+
+.about-layout {
+  display:grid;
+  grid-template-columns:1.4fr .6fr;
+  gap:17px;
+}
+
+.intro {
+  padding:38px;
+  min-height:230px;
+}
+
+.card-index {
+  color:#818997;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-bottom:30px;
+}
+
+.intro h3 {
+  font-size:28px;
+  letter-spacing:-1px;
+  margin-bottom:15px;
+}
+
+.intro p {
+  color:#a0a6b2;
+  font-size:12px;
+  line-height:2;
+  max-width:470px;
+}
+
+.stat {
+  padding:35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.stat strong {
+  font-size:75px;
+  font-weight:900;
+  letter-spacing:-7px;
+  background:linear-gradient(#fff,#6c7482);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.stat span {
+  color:#8b92a0;
+  font-size:9px;
+  letter-spacing:4px;
+}
+
+.hobby {
+  grid-column:1/-1;
+  padding:32px 38px;
+}
+
+.hobby h3 {font-size:19px;margin-bottom:12px}
+.hobby p {font-size:12px;line-height:2;color:#a0a6b2}
+
+/* GALLERY */
+
+.bento {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  grid-template-rows:190px 190px;
+  gap:16px;
+  margin-bottom:70px;
+}
+
+.tile {
+  padding:28px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background-color:#11131a;
+  cursor:pointer;
+}
+
+.tile:first-child {
+  grid-row:span 2;
+  background:
+    radial-gradient(ellipse at 70% 25%,#5e6575aa,transparent 55%),
+    linear-gradient(145deg,#252a35,#0d0f14);
+}
+
+.tile:nth-child(2) {
+  background:
+    radial-gradient(ellipse at 80% 10%,#62687877,transparent 55%),
+    #151820;
+}
+
+.tile:nth-child(3) {
+  background:
+    radial-gradient(ellipse at 80% 10%,#444d60aa,transparent 55%),
+    #10131a;
+}
+
+.tile small {
+  color:#a5abba;
+  font-size:9px;
+  letter-spacing:4px;
+}
+
+.tile h3 {
+  font-size:clamp(25px,4vw,42px);
+  letter-spacing:-2px;
+}
+
+.tile-action {
+  color:#b9c1d0;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:12px;
+}
+
+/* SOCIAL */
+
+.social-list {
+  display:grid;
+  gap:13px;
+  margin-bottom:80px;
+}
+
+.social {
+  padding:22px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  text-decoration:none;
+  color:#fff;
+  border:1px solid var(--line);
+  background:var(--glass);
+  border-radius:18px;
+  transition:.35s;
+}
+
+.social:hover {
+  transform:translateX(8px);
+  border-color:#aeb7c8;
+  background:#ffffff0c;
+}
+
+.social-info {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+
+.social-icon {
+  width:43px;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:800;
+  color:#d8dce5;
+}
+
+.social h3 {font-size:13px;margin-bottom:5px}
+.social small {font-size:10px;color:#858d9b}
+.social .arrow {font-size:21px;color:#a8afbd}
+
+/* FOOTER */
+
+footer {
+  position:relative;
+  z-index:2;
+  border-top:1px solid #ffffff12;
+  padding:35px 15px;
+  text-align:center;
+  color:#737987;
+  font-size:9px;
+  letter-spacing:4px;
+}
+
+/* POINTER */
+
+.pointer-glow {
+  position:fixed;
+  width:320px;
+  height:320px;
+  border-radius:50%;
+  background:radial-gradient(circle,#c4d2f20d,transparent 70%);
+  pointer-events:none;
+  z-index:1;
+  transform:translate(-50%,-50%);
+}
+
+/* GAME PAGE */
+
+#gamePage {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:80;
+  overflow-y:auto;
+  background:#08090c;
+  padding:35px 6% 45px;
+}
+
+#gamePage.active {
+  display:block;
+  animation:pageIn .45s ease both;
+}
+
+.game-top {
+  width:min(850px,100%);
+  margin:0 auto 55px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.game-brand {
+  font-weight:900;
+  letter-spacing:5px;
+  font-size:18px;
+}
+
+.back-btn {
+  border:1px solid #ffffff25;
+  background:#ffffff08;
+  color:#aaa;
+  padding:12px 17px;
+  border-radius:30px;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.back-btn:hover {
+  background:#eee;
+  color:#08090c;
+}
+
+.game-title {
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.game-title small {
+  color:#9299a8;
+  font-size:9px;
+  letter-spacing:5px;
+}
+
+.game-title h1 {
+  font-size:clamp(35px,8vw,65px);
+  letter-spacing:-3px;
+  margin-top:12px;
+}
+
+.game-title p {
+  color:#858b98;
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:12px;
+}
+
+.gamebox {
+  width:min(650px,100%);
+  margin:auto;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(145deg,#171a23,#0d0f15);
+  box-shadow:0 20px 80px #0008;
+  font-family:monospace;
+}
+
+.gamehead {
+  display:flex;
+  justify-content:space-between;
+  color:#aeb4c0;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+#gameCanvas {
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid #4a505d;
+  background:#10131b;
+  image-rendering:pixelated;
+  touch-action:none;
+}
+
+#gameMessage {
+  color:#aeb4c0;
+  text-align:center;
+  font-size:11px;
+  margin:18px 0;
+  letter-spacing:2px;
+}
+
+.game-buttons,.game-controls {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+}
+
+.game-buttons button,.game-controls button {
+  border:1px solid #626a79;
+  background:#1b1e28;
+  color:#eee;
+  font-family:monospace;
+  padding:13px 22px;
+  cursor:pointer;
+  letter-spacing:2px;
+  touch-action:none;
+}
+
+.game-buttons button:hover,.game-controls button:hover {
+  background:#e5e8ee;
+  color:#101116;
+}
+
+.game-controls {margin-top:15px}
+.game-controls button {width:75px;padding:13px 8px;font-size:18px}
+
+.game-hint {
+  color:#747b89;
+  font-size:9px;
+  text-align:center;
+  line-height:2;
+  letter-spacing:2px;
+  margin-top:22px;
+}
+
+.game-footer {
+  text-align:center;
+  color:#555d6c;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-top:35px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  header {padding:23px 6%}
+  .brand {font-size:19px}
+  .system {font-size:7px;letter-spacing:2px}
+  nav button {padding:11px 12px;font-size:8px;letter-spacing:1px}
+  main {width:88%}
+  .hero {min-height:73vh}
+  .hero-title {font-size:clamp(85px,21vw,145px)}
+  .hero-sub {font-size:8px;letter-spacing:4px}
+  .heading {padding-top:65px}
+  .heading h2 {letter-spacing:-3px}
+  .about-layout {grid-template-columns:1fr}
+  .hobby {grid-column:auto}
+  .intro {padding:28px}
+  .stat {min-height:160px}
+  .bento {grid-template-columns:1fr 1fr;grid-template-rows:190px 160px}
+  .tile:first-child {grid-row:auto;grid-column:span 2}
+  .tile h3 {font-size:25px}
+  .pointer-glow {display:none}
+  #gamePage {padding:25px 5% 35px}
+  .game-top {margin-bottom:40px}
+  .game-brand {font-size:14px}
+  .gamebox {padding:12px}
 }
 </style>
 </head>
 
 <body>
 
-<nav>
- <div class="logo">GREY.</div>
- <div class="navlinks">
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#gallery">GALLERY</a>
-  <a href="#gaming">GAMING</a>
-  <a href="#social">SOCIAL</a>
- </div>
-</nav>
+<div class="loader" id="loader">
+  <div class="loader-logo">GREY</div>
+  <div class="loader-line"></div>
+</div>
 
-<section class="hero" id="home">
- <h1>GREY</h1>
- <p>SILENCE SPEAKS LOUDER.</p>
- <div class="tag">WELCOME TO MY DIGITAL SPACE</div>
- <div class="scroll">SCROLL TO EXPLORE ↓</div>
+<canvas id="universe"></canvas>
+<div class="aurora a"></div>
+<div class="aurora b"></div>
+<div class="noise"></div>
+<div class="pointer-glow" id="pointer"></div>
+
+<header>
+  <div class="brand">GREY<span>.</span></div>
+  <div class="system"><i></i> SYSTEM ONLINE</div>
+</header>
+
+<div class="nav-wrap">
+  <nav>
+    <button class="active" onclick="openPage('home',this)">HOME</button>
+    <button onclick="openPage('about',this)">ABOUT</button>
+    <button onclick="openPage('gallery',this)">GALLERY</button>
+    <button onclick="openGame()">GAMING</button>
+    <button onclick="openPage('social',this)">SOCIAL</button>
+  </nav>
+</div>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-label">AN EXPRESSION OF IDENTITY</div>
+    <h1 class="hero-title">GREY</h1>
+    <div class="hero-sub">SILENCE SPEAKS LOUDER.</div>
+    <div class="hero-rule"></div>
+    <div class="hero-bottom">SCROLL TO EXPLORE</div>
+  </div>
 </section>
 
-<section class="about" id="about">
- <h2 class="heading">ABOUT</h2>
- <div class="line"></div>
- <p>
-  Selamat datang di GREY. Ini adalah ruang digital pribadi
-  untuk berbagi cerita, hobi, dan hal-hal yang gue suka.
-  Hobiku bermain game karena seru, menghibur, dan bisa
-  mengasah kreativitas serta strategi.
- </p>
+<section id="about" class="page">
+  <div class="heading">
+    <small>01 — THE IDENTITY</small>
+    <h2>About Me.</h2>
+    <p>A glimpse into my personal space.</p>
+  </div>
+
+  <div class="about-layout">
+    <div class="glass intro">
+      <div class="card-index">01 / INTRODUCTION</div>
+      <h3>Beyond The Surface.</h3>
+      <p>
+        Halo, selamat datang di GREY. Ini adalah ruang personal
+        untuk mengenal sedikit tentang diriku, aktivitas,
+        dan hal-hal yang aku sukai.
+      </p>
+    </div>
+
+    <div class="glass stat">
+      <strong>01</strong>
+      <span>PERSONAL SPACE</span>
+    </div>
+
+    <div class="glass hobby">
+      <div class="card-index">02 / MY INTEREST</div>
+      <h3>Gaming & Creativity.</h3>
+      <p>
+        Hobiku bermain game. Aku suka bermain game karena seru,
+        menghibur, bisa mengasah kreativitas dan strategi,
+        serta menjadi cara menyenangkan untuk mengisi waktu luang.
+      </p>
+    </div>
+  </div>
 </section>
 
-<section id="gallery">
- <h2 class="heading">GALLERY</h2>
- <div class="line"></div>
- <div class="cards">
-  <div class="card">
-   <small>01 / COLLECTION</small>
-   <h3>MY SPACE</h3>
-   <p>Personal digital collection.</p>
+<section id="gallery" class="page">
+  <div class="heading">
+    <small>02 — THE COLLECTION</small>
+    <h2>Gallery.</h2>
+    <p>A collection of interests and personal aesthetics.</p>
   </div>
-  <div class="card">
-   <small>02 / INTEREST</small>
-   <h3>GAMING</h3>
-   <p>Explore the arcade section below.</p>
-   <a href="#gaming">PLAY NOW →</a>
+
+  <div class="bento">
+
+    <div class="glass tile" onclick="openGame()">
+      <small>01 / INTEREST</small>
+      <div>
+        <h3>Gaming.</h3>
+        <div class="tile-action">PLAY NOW ↗</div>
+      </div>
+    </div>
+
+    <div class="glass tile">
+      <small>02 / AESTHETIC</small>
+      <h3>Minimal.</h3>
+    </div>
+
+    <div class="glass tile">
+      <small>03 / MINDSET</small>
+      <h3>Creative.</h3>
+    </div>
+
   </div>
-  <div class="card">
-   <small>03 / DIGITAL</small>
-   <h3>CREATIVE</h3>
-   <p>Ideas and digital experiments.</p>
-  </div>
- </div>
 </section>
 
-<section id="gaming">
- <h2 class="heading">PIXEL ARCADE</h2>
- <div class="line"></div>
- <p style="color:#888;font-size:13px;line-height:1.8">
-  GREY PIXEL RUNNER — Hindari rintangan dan kumpulkan skor tertinggi.
- </p>
-
- <div class="gamebox">
-  <div class="gamehead">
-   <span>SCORE: <b id="score">0</b></span>
-   <span>BEST: <b id="best">0</b></span>
+<section id="social" class="page">
+  <div class="heading">
+    <small>03 — THE CONNECTION</small>
+    <h2>Find Me.</h2>
+    <p>Connect through my social platforms.</p>
   </div>
 
-  <canvas id="game" width="480" height="270"></canvas>
+  <div class="social-list">
+    <a class="social" href="https://instagram.com/rezkrnwanz" target="_blank" rel="noopener">
+      <div class="social-info">
+        <div class="social-icon">IG</div>
+        <div><h3>Instagram</h3><small>@rezkrnwanz</small></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
 
-  <div id="message">PRESS START TO PLAY</div>
+    <a class="social" href="https://tiktok.com/@ndr0ys2" target="_blank" rel="noopener">
+      <div class="social-info">
+        <div class="social-icon">TK</div>
+        <div><h3>TikTok</h3><small>@ndr0ys2</small></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
 
-  <div class="gamebuttons">
-   <button id="start">START GAME</button>
+    <a class="social" href="https://github.com/reyzgoww-bot" target="_blank" rel="noopener">
+      <div class="social-info">
+        <div class="social-icon">GH</div>
+        <div><h3>GitHub</h3><small>@reyzgoww-bot</small></div>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
   </div>
-
-  <div class="controls">
-   <button id="left">◀</button>
-   <button id="jump">▲</button>
-   <button id="right">▶</button>
-  </div>
-
-  <div class="gamehint">
-   DESKTOP: ARROW KEYS / SPACE<br>
-   MOBILE: USE THE BUTTONS
-  </div>
- </div>
 </section>
 
-<section id="social">
- <h2 class="heading">SOCIAL</h2>
- <div class="line"></div>
- <p style="color:#888;font-size:13px">Find me on the internet.</p>
- <div class="socials">
-  <a href="https://instagram.com/rezkrnwanz" target="_blank">INSTAGRAM ↗</a>
-  <a href="https://tiktok.com/@ndr0ys2" target="_blank">TIKTOK ↗</a>
-  <a href="https://github.com/reyzgoww-bot" target="_blank">GITHUB ↗</a>
- </div>
-</section>
+</main>
 
-<footer>GREY DIGITAL SPACE © 2026</footer>
+<footer>© 2026 GREY — BUILT BEYOND ORDINARY.</footer>
+
+<!-- GAME SCREEN -->
+
+<div id="gamePage">
+
+  <div class="game-top">
+    <div class="game-brand">GREY<span style="color:#747c8c">.</span> / ARCADE</div>
+    <button class="back-btn" onclick="closeGame()">← BACK TO GREY</button>
+  </div>
+
+  <div class="game-title">
+    <small>GREY ORIGINAL ARCADE</small>
+    <h1>PIXEL RUNNER</h1>
+    <p>AVOID THE BLOCKS. BEAT YOUR BEST.</p>
+  </div>
+
+  <div class="gamebox">
+
+    <div class="gamehead">
+      <span>SCORE: <b id="score">0</b></span>
+      <span>BEST: <b id="best">0</b></span>
+    </div>
+
+    <canvas id="gameCanvas" width="480" height="270"></canvas>
+
+    <div id="gameMessage">PRESS START TO PLAY</div>
+
+    <div class="game-buttons">
+      <button id="startGame">START GAME</button>
+    </div>
+
+    <div class="game-controls">
+      <button id="left">◀</button>
+      <button id="jump">▲</button>
+      <button id="right">▶</button>
+    </div>
+
+    <div class="game-hint">
+      DESKTOP: ARROW KEYS / SPACE<br>
+      MOBILE: USE THE BUTTONS
+    </div>
+
+  </div>
+
+  <div class="game-footer">GREY PIXEL ARCADE © 2026</div>
+</div>
 
 <script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-const scoreText=document.getElementById("score");
-const bestText=document.getElementById("best");
-const message=document.getElementById("message");
+/* LOADING */
 
-let best=Number(localStorage.getItem("greyBest")||0);
-bestText.textContent=best;
-
-let player,blocks,score,speed,frame,running;
-let keys={left:false,right:false};
-
-function reset(){
- player={x:55,y:213,w:18,h:22,vy:0,ground:true};
- blocks=[];
- score=0;speed=3;frame=0;running=true;
- scoreText.textContent="0";
- message.textContent="AVOID THE BLOCKS!";
- document.getElementById("start").textContent="RESTART";
-}
-
-function pixel(x,y,w,h,color){
- ctx.fillStyle=color;
- ctx.fillRect(Math.round(x),Math.round(y),w,h);
-}
-
-function draw(){
- ctx.clearRect(0,0,480,270);
-
- // Stars
- for(let i=0;i<35;i++){
-  pixel((i*83)%480,(i*47)%170,2,2,"#596071");
- }
-
- // Ground
- pixel(0,235,480,35,"#242832");
- pixel(0,235,480,2,"#9299a8");
- for(let i=0;i<480;i+=25)pixel(i,246,9,2,"#555b68");
-
- // Player
- pixel(player.x,player.y,player.w,player.h,"#e7e9ef");
- pixel(player.x+4,player.y+5,4,4,"#10131b");
- pixel(player.x+12,player.y+5,3,4,"#10131b");
- pixel(player.x+3,player.y+player.h,5,4,"#9299a8");
- pixel(player.x+12,player.y+player.h,5,4,"#9299a8");
-
- // Obstacles
- blocks.forEach(b=>{
-  pixel(b.x,b.y,b.w,b.h,"#a5aab5");
-  pixel(b.x+4,b.y+5,4,4,"#343945");
- });
-}
-
-function update(){
- if(!running)return;
-
- frame++;
-
- if(keys.left)player.x-=4;
- if(keys.right)player.x+=4;
-
- player.x=Math.max(0,Math.min(480-player.w,player.x));
-
- player.vy+=0.55;
- player.y+=player.vy;
-
- if(player.y+player.h>=235){
-  player.y=235-player.h;
-  player.vy=0;
-  player.ground=true;
- }
-
- if(frame%75===0){
-  let h=18+Math.random()*20;
-  blocks.push({x:490,y:235-h,w:15+Math.random()*10,h});
- }
-
- blocks.forEach(b=>b.x-=speed);
- blocks=blocks.filter(b=>b.x+b.w>0);
-
- for(const b of blocks){
-  if(player.x<b.x+b.w-3 &&
-     player.x+player.w>b.x+3 &&
-     player.y<b.y+b.h &&
-     player.y+player.h>b.y){
-   endGame();
-   return;
-  }
- }
-
- score++;
- speed=3+Math.min(score/700,4);
- scoreText.textContent=Math.floor(score/10);
-}
-
-function endGame(){
- running=false;
- let result=Math.floor(score/10);
-
- if(result>best){
-  best=result;
-  localStorage.setItem("greyBest",best);
-  bestText.textContent=best;
- }
-
- message.textContent="GAME OVER — SCORE: "+result;
- document.getElementById("start").textContent="PLAY AGAIN";
-}
-
-function jump(){
- if(running&&player.ground){
-  player.vy=-10;
-  player.ground=false;
- }
-}
-
-function loop(){
- update();
- draw();
- requestAnimationFrame(loop);
-}
-
-document.getElementById("start").onclick=reset;
-document.getElementById("jump").onclick=jump;
-
-function holdButton(id,key){
- const el=document.getElementById(id);
- el.onpointerdown=e=>{
-  e.preventDefault();
-  keys[key]=true;
- };
- el.onpointerup=()=>keys[key]=false;
- el.onpointerleave=()=>keys[key]=false;
- el.onpointercancel=()=>keys[key]=false;
-}
-holdButton("left","left");
-holdButton("right","right");
-
-document.addEventListener("keydown",e=>{
- if(e.key==="ArrowLeft"||e.key==="a")keys.left=true;
- if(e.key==="ArrowRight"||e.key==="d")keys.right=true;
- if(e.key==="ArrowUp"||e.key===" "){
-  e.preventDefault();
-  jump();
- }
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1100);
 });
 
-document.addEventListener("keyup",e=>{
- if(e.key==="ArrowLeft"||e.key==="a")keys.left=false;
- if(e.key==="ArrowRight"||e.key==="d")keys.right=false;
+/* NAVIGATION */
+
+function openPage(id,btn) {
+  document.getElementById('gamePage').classList.remove('active');
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  if(btn) btn.classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* GAME NAVIGATION */
+
+function openGame() {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.getElementById('gamePage').classList.add('active');
+  document.getElementById('gamePage').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+function closeGame() {
+  document.getElementById('gamePage').classList.remove('active');
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('gallery').classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.querySelectorAll('nav button')[2].classList.add('active');
+
+  window.scrollTo(0,0);
+}
+
+/* POINTER LIGHT */
+
+const pointer = document.getElementById('pointer');
+
+document.addEventListener('mousemove',e => {
+  pointer.style.left = e.clientX+'px';
+  pointer.style.top = e.clientY+'px';
 });
 
-player={x:55,y:213,w:18,h:22,vy:0,ground:true};
-blocks=[];score=0;speed=3;frame=0;running=false;
-draw();
-requestAnimationFrame(loop);
-</script>
+/* PARTICLES */
 
-</body>
-</html>
+const universe = document.getElementById('universe'
