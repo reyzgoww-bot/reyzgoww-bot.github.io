@@ -1,17 +1,131 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Web Pertamaku</title>
-  <style>
-    body { font-family: sans-serif; text-align: center; }
-    h1 { color: red; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREY | Personal Website</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #08080c;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: #15151e;
+  border: 1px solid #292936;
+  border-radius: 24px;
+  padding: 40px 25px;
+  text-align: center;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.avatar {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,
+    #833ab4, #fd1d1d, #fcb045);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+h1 {
+  margin-top: 22px;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+.desc {
+  color: #999;
+  margin-top: 12px;
+  line-height: 1.6;
+}
+
+.line {
+  height: 1px;
+  background: #333;
+  margin: 25px 0;
+}
+
+.instagram {
+  display: block;
+  padding: 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(45deg,
+    #833ab4, #fd1d1d, #fcb045);
+  transition: 0.3s;
+}
+
+.instagram:hover {
+  transform: scale(1.04);
+}
+
+.username {
+  color: #aaa;
+  margin-top: 15px;
+}
+
+footer {
+  margin-top: 30px;
+  font-size: 12px;
+  color: #666;
+}
+</style>
 </head>
+
 <body>
-  <h1>Halo,aku grey!</h1>
-  <p>Ini web pertamaku.</p>
-  <p>Hobiku ngoding.</p>
-  <button onclick="alert('Berhasil!')">Klik aku</button>
+
+<div class="card">
+
+  <div class="avatar">G</div>
+
+  <h1>GREY</h1>
+
+  <p class="desc">
+    Welcome to my personal website.<br>
+    Just a simple person who loves coding.
+  </p>
+
+  <div class="line"></div>
+
+  <a class="instagram"
+     href="https://www.instagram.com/rezkrnwanz/"
+     target="_blank"
+     rel="noopener noreferrer">
+     Instagram ↗
+  </a>
+
+  <p class="username">@rezkrnwanz</p>
+
+  <footer>
+    © 2026 GREY. All rights reserved.
+  </footer>
+
+</div>
+
 </body>
 </html>
+
