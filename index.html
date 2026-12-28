@@ -1,23 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08080d">
+
 <title>GREY — Obsidian Chrome</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
 :root{
 --bg:#08080d;
---silver:#e4e4eb;
+--silver:#ededf5;
 --muted:#858591;
---glass:rgba(255,255,255,.075);
+--glass:rgba(255,255,255,.07);
+}
+
+html{
+scroll-behavior:smooth;
 }
 
 body{
@@ -28,15 +37,50 @@ min-height:100vh;
 overflow-x:hidden;
 }
 
+/* BACKGROUND */
+
 body:before{
 content:"";
 position:fixed;
 inset:0;
 pointer-events:none;
 z-index:10;
-opacity:.12;
-background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+opacity:.10;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
 }
+
+/* LIGHT EFFECT */
+
+.ambient{
+position:fixed;
+width:300px;
+height:300px;
+border-radius:50%;
+background:#aaaaff;
+filter:blur(130px);
+opacity:.10;
+pointer-events:none;
+z-index:-1;
+animation:ambient 10s ease-in-out infinite alternate;
+}
+
+.ambient.one{
+top:10%;
+left:-150px;
+}
+
+.ambient.two{
+bottom:0;
+right:-150px;
+background:#ffffff;
+}
+
+@keyframes ambient{
+from{transform:translate(0,0)}
+to{transform:translate(80px,60px)}
+}
+
+/* HEADER */
 
 header{
 height:75px;
@@ -53,9 +97,11 @@ font-size:23px;
 font-weight:900;
 letter-spacing:5px;
 background:linear-gradient(120deg,#777,#fff,#999,#eee);
+background-size:200%;
 background-clip:text;
 -webkit-background-clip:text;
 color:transparent;
+animation:shine 5s linear infinite;
 }
 
 .status{
@@ -67,16 +113,24 @@ letter-spacing:2px;
 .status:before{
 content:"";
 display:inline-block;
-width:6px;height:6px;
+width:6px;
+height:6px;
 border-radius:50%;
-background:#b9b9c7;
+background:#fff;
 margin-right:8px;
-box-shadow:0 0 10px #fff;
+box-shadow:0 0 12px white;
+animation:pulse 2s infinite;
 }
 
+@keyframes pulse{
+50%{opacity:.3}
+}
+
+/* HERO */
+
 .hero{
-min-height:60svh;
-padding:35px 25px 35px;
+min-height:65svh;
+padding:35px 25px;
 display:flex;
 flex-direction:column;
 justify-content:center;
@@ -89,36 +143,49 @@ content:"";
 position:absolute;
 inset:0;
 background:
-linear-gradient(to bottom,rgba(0,0,0,.22),#08080d 100%),
-linear-gradient(to right,rgba(0,0,0,.4),transparent),
+linear-gradient(to bottom,rgba(0,0,0,.2),#08080d 100%),
+linear-gradient(to right,rgba(0,0,0,.5),transparent),
 url("background.jpg") center 45%/cover no-repeat;
 animation:zoom 18s ease-in-out infinite alternate;
 }
 
 @keyframes zoom{
 from{transform:scale(1)}
-to{transform:scale(1.09)}
+to{transform:scale(1.1)}
 }
 
 .hero:after{
 content:"";
 position:absolute;
-width:230px;height:230px;
+width:250px;
+height:250px;
 border-radius:50%;
-background:rgba(143,126,190,.12);
-filter:blur(85px);
-right:-80px;top:15%;
+background:rgba(170,170,210,.15);
+filter:blur(90px);
+right:-80px;
+top:15%;
+animation:glow 5s infinite alternate;
+}
+
+@keyframes glow{
+to{opacity:.3;transform:scale(1.4)}
 }
 
 .hero-content{
 position:relative;
 z-index:1;
-animation:appear 1.2s ease both;
+animation:appear 1.3s ease both;
 }
 
 @keyframes appear{
-from{opacity:0;transform:translateY(25px)}
-to{opacity:1;transform:translateY(0)}
+from{
+opacity:0;
+transform:translateY(35px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 .eyebrow{
@@ -133,7 +200,14 @@ font-size:clamp(65px,16vw,110px);
 font-weight:900;
 letter-spacing:-7px;
 line-height:.95;
-background:linear-gradient(110deg,#777 5%,#fff 35%,#85858e 55%,#fff 75%,#777);
+background:linear-gradient(
+110deg,
+#777 5%,
+#fff 35%,
+#85858e 55%,
+#fff 75%,
+#777
+);
 background-size:200%;
 background-clip:text;
 -webkit-background-clip:text;
@@ -159,6 +233,8 @@ background:linear-gradient(90deg,#fff,transparent);
 margin-top:25px;
 }
 
+/* MAIN */
+
 main{
 padding:25px 23px 130px;
 max-width:700px;
@@ -167,14 +243,24 @@ margin:auto;
 
 .page{
 display:none;
-animation:pageIn .6s ease;
 }
 
-.page.active{display:block}
+.page.active{
+display:block;
+animation:pageIn .65s cubic-bezier(.2,.8,.2,1);
+}
 
 @keyframes pageIn{
-from{opacity:0;transform:translateY(16px)}
-to{opacity:1;transform:translateY(0)}
+from{
+opacity:0;
+transform:translateY(25px);
+filter:blur(5px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+filter:blur(0);
+}
 }
 
 .section-label{
@@ -197,24 +283,39 @@ line-height:1.9;
 color:#a3a3af;
 }
 
+/* CARD */
+
 .card{
 margin-top:23px;
 padding:23px;
 border:1px solid rgba(255,255,255,.11);
 border-radius:22px;
-background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
-backdrop-filter:blur(18px);
--webkit-backdrop-filter:blur(18px);
+background:linear-gradient(
+135deg,
+rgba(255,255,255,.10),
+rgba(255,255,255,.025)
+);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
 box-shadow:0 15px 40px #0005;
 position:relative;
 overflow:hidden;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+border-color:#ffffff55;
+box-shadow:0 20px 50px #ffffff10;
 }
 
 .card:before{
 content:"";
 position:absolute;
-top:0;left:-100%;
-width:70%;height:1px;
+top:0;
+left:-100%;
+width:70%;
+height:1px;
 background:linear-gradient(90deg,transparent,#fff,transparent);
 animation:cardshine 6s infinite;
 }
@@ -231,11 +332,14 @@ margin-bottom:10px;
 .card p{
 font-size:12px;
 color:#aaa;
-line-height:1.8;
+line-height:1.9;
 }
 
+/* PROFILE */
+
 .profile-icon{
-width:55px;height:55px;
+width:55px;
+height:55px;
 border-radius:18px;
 display:grid;
 place-items:center;
@@ -243,7 +347,28 @@ font-size:22px;
 background:linear-gradient(135deg,#777,#222);
 border:1px solid #aaa5;
 margin-bottom:18px;
+box-shadow:0 0 25px #ffffff12;
+transition:.4s;
 }
+
+.profile-icon:hover{
+transform:rotate(15deg) scale(1.1);
+}
+
+/* HOBBY */
+
+.hobby-icon{
+font-size:35px;
+margin-bottom:15px;
+display:inline-block;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-8px)}
+}
+
+/* GALLERY */
 
 .gallery{
 display:grid;
@@ -263,7 +388,31 @@ justify-content:center;
 font-size:12px;
 color:#aaa;
 letter-spacing:2px;
+position:relative;
+overflow:hidden;
+transition:.4s;
 }
+
+.gallery-item:before{
+content:"";
+position:absolute;
+width:150%;
+height:100%;
+background:linear-gradient(110deg,transparent,#ffffff15,transparent);
+transform:translateX(-100%);
+transition:.7s;
+}
+
+.gallery-item:hover:before{
+transform:translateX(100%);
+}
+
+.gallery-item:hover{
+transform:scale(1.04);
+border-color:#fff7;
+}
+
+/* SOCIAL */
 
 .social{
 display:flex;
@@ -276,12 +425,17 @@ padding:17px;
 border-radius:17px;
 border:1px solid #ffffff19;
 background:rgba(255,255,255,.045);
-transition:.3s;
+transition:.35s;
+}
+
+.social:hover{
+transform:translateX(6px);
+background:#ffffff12;
+border-color:#ffffff55;
 }
 
 .social:active{
 transform:scale(.97);
-background:#ffffff12;
 }
 
 .social small{
@@ -291,7 +445,17 @@ color:#888;
 margin-top:5px;
 }
 
-.arrow{color:#999}
+.arrow{
+color:#999;
+transition:.3s;
+}
+
+.social:hover .arrow{
+color:white;
+transform:translate(3px,-3px);
+}
+
+/* COUNTER */
 
 .counter{
 font-size:10px;
@@ -299,6 +463,8 @@ letter-spacing:3px;
 color:#777;
 margin-top:30px;
 }
+
+/* GREY AI */
 
 .ai{
 position:fixed;
@@ -315,11 +481,15 @@ letter-spacing:1px;
 text-decoration:none;
 box-shadow:0 5px 30px #aaa3;
 animation:float 3s ease-in-out infinite;
+transition:.3s;
 }
 
-@keyframes float{
-50%{transform:translateY(-7px)}
+.ai:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px #fff7;
 }
+
+/* NAVIGATION */
 
 nav{
 position:fixed;
@@ -330,174 +500,6 @@ width:min(92%,420px);
 height:68px;
 border:1px solid #ffffff20;
 border-radius:23px;
-background:rgba(30,30,38,.75);
+background:rgba(30,30,38,.78);
 backdrop-filter:blur(25px);
 -webkit-backdrop-filter:blur(25px);
-display:flex;
-align-items:center;
-justify-content:space-around;
-z-index:30;
-box-shadow:0 15px 40px #0009;
-}
-
-nav button{
-border:0;
-background:none;
-color:#858591;
-font-family:inherit;
-font-size:10px;
-letter-spacing:1px;
-display:flex;
-flex-direction:column;
-align-items:center;
-gap:6px;
-padding:10px 15px;
-cursor:pointer;
-}
-
-nav button span{
-font-size:17px;
-}
-
-nav button.active{
-color:#fff;
-}
-
-nav button.active span{
-filter:drop-shadow(0 0 7px #fff);
-}
-
-footer{
-text-align:center;
-font-size:9px;
-letter-spacing:3px;
-color:#555;
-margin-top:45px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<div class="logo">GREY.</div>
-<div class="status">DIGITAL SPACE</div>
-</header>
-
-<section class="hero">
-<div class="hero-content">
-<div class="eyebrow">WELCOME TO MY WORLD</div>
-<h1>GREY</h1>
-<div class="subtitle">SILENCE SPEAKS LOUDER.</div>
-<div class="hero-line"></div>
-</div>
-</section>
-
-<main>
-
-<section class="page active" id="home">
-<div class="section-label">01 — HOME</div>
-<div class="section-title">Welcome.</div>
-<p class="description">
-A personal digital space. Minimal design, dark atmosphere,
-and a little touch of chrome.
-</p>
-<div class="card">
-<h3>GREY / INTRODUCTION</h3>
-<p>Welcome to my personal website. Explore my profile, gallery, and social media below.</p>
-</div>
-<div class="counter">01 / 04</div>
-</section>
-
-<section class="page" id="about">
-<div class="section-label">02 — ABOUT</div>
-<div class="profile-icon">✦</div>
-<div class="section-title">About Me.</div>
-<p class="description">
-A person who enjoys technology, digital creativity, and modern design.
-</p>
-<div class="card">
-<h3>PROFILE</h3>
-<p>Name : GREY<br>Interest : Technology & Design<br>Style : Dark / Minimal</p>
-</div>
-<div class="counter">02 / 04</div>
-</section>
-
-<section class="page" id="gallery">
-<div class="section-label">03 — GALLERY</div>
-<div class="section-title">Visual Space.</div>
-<p class="description">A collection of visual moments.</p>
-<div class="gallery">
-<div class="gallery-item">CHROME</div>
-<div class="gallery-item">SHADOW</div>
-<div class="gallery-item">SILVER</div>
-<div class="gallery-item">DARK</div>
-</div>
-<div class="counter">03 / 04</div>
-</section>
-
-<section class="page" id="social">
-<div class="section-label">04 — SOCIAL</div>
-<div class="section-title">Find Me.</div>
-<p class="description">Connect through my social platforms.</p>
-
-<a class="social" href="https://instagram.com/rezkrnwanz/" target="_blank">
-<div>Instagram<small>@rezkrnwanz</small></div>
-<div class="arrow">↗</div>
-</a>
-
-<a class="social" href="https://tiktok.com/@ndr0ys2" target="_blank">
-<div>TikTok<small>@ndr0ys2</small></div>
-<div class="arrow">↗</div>
-</a>
-
-<a class="social" href="https://github.com/reyzgoww-bot" target="_blank">
-<div>GitHub<small>@reyzgoww-bot</small></div>
-<div class="arrow">↗</div>
-</a>
-
-<div class="counter">04 / 04</div>
-</section>
-
-<footer>GREY © 2026 — ALL RIGHTS RESERVED</footer>
-</main>
-
-<a class="ai" href="https://chatgpt.com/" target="_blank">✦ GREY AI</a>
-
-<nav>
-<button class="active" onclick="showPage('home',this)">
-<span>⌂</span>HOME
-</button>
-<button onclick="showPage('about',this)">
-<span>◈</span>ABOUT
-</button>
-<button onclick="showPage('gallery',this)">
-<span>▧</span>GALLERY
-</button>
-<button onclick="showPage('social',this)">
-<span>↗</span>SOCIAL
-</button>
-</nav>
-
-<script>
-function showPage(id,button){
-document.querySelectorAll('.page').forEach(page=>{
-page.classList.remove('active');
-});
-document.querySelectorAll('nav button').forEach(btn=>{
-btn.classList.remove('active');
-});
-const page=document.getElementById(id);
-page.classList.add('active');
-button.classList.add('active');
-
-page.style.animation='none';
-page.offsetHeight;
-page.style.animation='pageIn .6s ease';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-</script>
-
-</body>
-</html>
