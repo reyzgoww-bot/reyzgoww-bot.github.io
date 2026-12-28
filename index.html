@@ -3,129 +3,214 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREY | Personal Website</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090912">
+<title>GREY | Personal Space</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#090912;color:#fff;
+ min-height:100vh;
 }
-
-body {
-  background: #08080c;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+nav{
+ position:sticky;top:0;z-index:5;
+ background:#10101bea;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #292638;
+ padding:18px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;
 }
-
-.card {
-  width: 100%;
-  max-width: 380px;
-  background: #15151e;
-  border: 1px solid #292936;
-  border-radius: 24px;
-  padding: 40px 25px;
-  text-align: center;
-  box-shadow: 0 15px 50px #0008;
+.logo{font-size:25px;font-weight:800;
+ color:#b69aff;letter-spacing:3px}
+.menu{display:flex;gap:8px;flex-wrap:wrap}
+.menu button{
+ border:0;background:transparent;
+ color:#999;padding:9px 12px;
+ border-radius:9px;cursor:pointer;
 }
-
-.avatar {
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  background: linear-gradient(135deg,
-    #833ab4, #fd1d1d, #fcb045);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: auto;
-  font-size: 40px;
-  font-weight: bold;
+.menu button.active,.menu button:hover{
+ background:#29213e;color:#c5a8ff;
 }
-
-h1 {
-  margin-top: 22px;
-  font-size: 30px;
-  letter-spacing: 4px;
+main{max-width:850px;margin:auto;padding:50px 20px}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-.desc {
-  color: #999;
-  margin-top: 12px;
-  line-height: 1.6;
+.hero{text-align:center;padding:65px 10px}
+.avatar{
+ width:115px;height:115px;border-radius:50%;
+ display:grid;place-items:center;margin:auto;
+ font-size:45px;font-weight:bold;
+ background:linear-gradient(135deg,#7439ba,#192b55);
+ border:2px solid #a78bfa;
+ box-shadow:0 0 35px #824cff44;
 }
-
-.line {
-  height: 1px;
-  background: #333;
-  margin: 25px 0;
+h1{font-size:48px;letter-spacing:5px;margin:20px 0 10px}
+.sub{color:#999;line-height:1.8}
+.card{
+ background:#151521;border:1px solid #2c293b;
+ border-radius:17px;padding:24px;margin-top:18px;
 }
-
-.instagram {
-  display: block;
-  padding: 15px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: white;
-  font-weight: bold;
-  background: linear-gradient(45deg,
-    #833ab4, #fd1d1d, #fcb045);
-  transition: 0.3s;
+h2{margin-bottom:16px;color:#c2a5ff}
+.card p{color:#aaa;line-height:1.9}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
 }
-
-.instagram:hover {
-  transform: scale(1.04);
+.item{
+ background:#1b1b2a;border:1px solid #302b40;
+ border-radius:13px;padding:18px;
 }
-
-.username {
-  color: #aaa;
-  margin-top: 15px;
+.item strong{display:block;margin-top:9px}
+.item small{color:#999}
+.social{
+ display:block;text-decoration:none;color:white;
+ background:#1b1b2a;border:1px solid #302b40;
+ border-radius:13px;padding:17px;margin:12px 0;
+ transition:.2s;
 }
-
-footer {
-  margin-top: 30px;
-  font-size: 12px;
-  color: #666;
+.social:hover{border-color:#a78bfa;transform:translateY(-3px)}
+.social small{display:block;color:#999;margin-top:5px}
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.photo{
+ aspect-ratio:1/1;border-radius:14px;
+ background:linear-gradient(135deg,#30204b,#152b48);
+ display:grid;place-items:center;
+ color:#bda7ef;font-size:28px;
+}
+footer{
+ text-align:center;color:#666;
+ padding:30px;border-top:1px solid #292638;
+ font-size:12px;margin-top:40px;
+}
+@media(max-width:500px){
+ nav{align-items:flex-start;gap:12px;flex-direction:column}
+ .menu{width:100%}
+ .menu button{padding:8px;font-size:12px}
+ h1{font-size:37px}
 }
 </style>
 </head>
-
 <body>
 
-<div class="card">
+<nav>
+ <div class="logo">GREY.</div>
+ <div class="menu">
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('about',this)">About</button>
+  <button onclick="showPage('gallery',this)">Gallery</button>
+  <button onclick="showPage('projects',this)">Projects</button>
+  <button onclick="showPage('social',this)">Social</button>
+  <button onclick="showPage('contact',this)">Contact</button>
+ </div>
+</nav>
 
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
   <div class="avatar">G</div>
+  <h1>GREY.</h1>
+  <p class="sub">Welcome to my personal space.</p>
+  <p class="sub">Simple life. Creative mind.</p>
+  <div class="card">✦ PERSONAL WEBSITE ✦</div>
+ </div>
+</section>
 
-  <h1>GREY</h1>
+<section class="page" id="about">
+ <h2>About Me</h2>
+ <div class="card">
+  <p>Hello! I'm GREY. Welcome to my personal website.
+  This is my little corner on the internet where I share
+  my profile, interests, and social media.</p>
+ </div>
+ <div class="card">
+  <h2>My Interests</h2>
+  <div class="grid">
+   <div class="item">💻<strong>Technology</strong><small>Exploring tech</small></div>
+   <div class="item">🎮<strong>Gaming</strong><small>Enjoying games</small></div>
+   <div class="item">📱<strong>Social Media</strong><small>Digital world</small></div>
+   <div class="item">🌌<strong>Exploring</strong><small>Learning new things</small></div>
+  </div>
+ </div>
+</section>
 
-  <p class="desc">
-    Welcome to my personal website.<br>
-    Just a simple person who loves coding.
-  </p>
+<section class="page" id="gallery">
+ <h2>My Gallery</h2>
+ <p class="sub">Your photo collection will appear here.</p>
+ <div class="gallery card">
+  <div class="photo">＋</div>
+  <div class="photo">＋</div>
+  <div class="photo">＋</div>
+  <div class="photo">＋</div>
+ </div>
+</section>
 
-  <div class="line"></div>
+<section class="page" id="projects">
+ <h2>My Projects</h2>
+ <div class="card">
+  <h2>Personal Website</h2>
+  <p>My first personal website, created with HTML and CSS.</p>
+  <p style="margin-top:12px">Status: In progress</p>
+ </div>
+ <div class="card">
+  <h2>More Coming Soon</h2>
+  <p>More creative projects will be added here.</p>
+ </div>
+</section>
 
-  <a class="instagram"
-     href="https://www.instagram.com/rezkrnwanz/"
-     target="_blank"
-     rel="noopener noreferrer">
-     Instagram ↗
-  </a>
+<section class="page" id="social">
+ <h2>Find Me Online</h2>
+ <a class="social" href="https://instagram.com/rezkrnwanz/" target="_blank" rel="noopener noreferrer">
+  📸 Instagram <small>@rezkrnwanz ↗</small>
+ </a>
+ <a class="social" href="https://tiktok.com/@ndr0ys2" target="_blank" rel="noopener noreferrer">
+  🎵 TikTok <small>@ndr0ys2 ↗</small>
+ </a>
+ <a class="social" href="https://github.com/reyzgoww-bot" target="_blank" rel="noopener noreferrer">
+  💻 GitHub <small>@reyzgoww-bot ↗</small>
+ </a>
+</section>
 
-  <p class="username">@rezkrnwanz</p>
+<section class="page" id="contact">
+ <h2>Contact</h2>
+ <div class="card">
+  <p>Want to connect with me?</p>
+  <p style="margin-top:12px">You can find me through my social media accounts.</p>
+  <button onclick="showPage('social',document.querySelectorAll('.menu button')[4])"
+   style="margin-top:20px;background:#7545c9;color:white;border:0;padding:13px 20px;border-radius:10px">
+   Connect With Me ↗
+  </button>
+ </div>
+</section>
 
-  <footer>
-    © 2026 GREY. All rights reserved.
-  </footer>
+</main>
 
-</div>
+<footer>
+ © 2026 GREY. All Rights Reserved.
+</footer>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(page=>{
+  page.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+
+ document.querySelectorAll('.menu button').forEach(btn=>{
+  btn.classList.remove('active');
+ });
+ button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
 
 </body>
 </html>
-
