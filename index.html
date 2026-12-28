@@ -3,445 +3,253 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b10">
-<title>GREY — Liquid Metal</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080d">
+<title>GREY — Digital Experience</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
-:root {
-  --bg:#080b10;
-  --glass:rgba(255,255,255,.075);
-  --line:rgba(255,255,255,.18);
-  --text:#f5f7fa;
-  --muted:#a4aab4;
+:root{
+ --bg:#08080d;
+ --white:#f5f5fa;
+ --muted:#9999a8;
+ --glass:rgba(255,255,255,.075);
+ --border:rgba(255,255,255,.17);
+ --purple:#a78bfa;
 }
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:Inter,sans-serif;overflow-x:hidden;
+ min-height:100vh;
 }
-
-html {scroll-behavior:smooth;}
-
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 20%,#57407835,transparent 40%),
+ radial-gradient(ellipse at 85% 55%,#8792a21b,transparent 38%),
+ linear-gradient(145deg,#09090e,#11121a 55%,#08080d);
 }
-
-/* GRAIN TEXTURE */
-body::after {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:50;
-  opacity:.09;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+body:after{
+ content:"";position:fixed;inset:0;z-index:50;
+ pointer-events:none;opacity:.055;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
 }
 
 /* HEADER */
-header {
-  position:absolute;
-  z-index:5;
-  top:0;
-  left:0;
-  width:100%;
-  padding:25px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+header{
+ position:absolute;top:0;left:0;width:100%;z-index:5;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:25px;
 }
-
-.logo {
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:5px;
-  text-shadow:0 2px 15px #000;
-}
-
-.logo span {color:#cbd5e1;}
-
-.status {
-  font-size:9px;
-  letter-spacing:2px;
-  color:white;
-  padding:9px 12px;
-  border:1px solid #ffffff65;
-  border-radius:30px;
-  background:#0005;
-  backdrop-filter:blur(10px);
+.logo{font-size:25px;font-weight:900;letter-spacing:5px}
+.logo span{color:var(--purple)}
+.status{
+ font-size:9px;letter-spacing:2px;padding:9px 12px;
+ border:1px solid #ffffff35;border-radius:30px;
+ background:#1010189c;backdrop-filter:blur(15px);
 }
 
 /* HERO */
-.hero {
-  min-height:58vh;
-  position:relative;
-  display:flex;
-  align-items:flex-end;
-  padding:35px 25px 45px;
-  overflow:hidden;
-  isolation:isolate;
-  background:#080b10;
+.hero{
+ min-height:65vh;position:relative;isolation:isolate;
+ display:flex;align-items:flex-end;padding:35px 25px 48px;
+ overflow:hidden;background:#09090e;
 }
+.hero:after{
+ content:"";position:absolute;inset:-8%;z-index:-2;
+ background:
+ linear-gradient(to bottom,#0002 0%,#08080d20 45%,#08080d 100%),
+ url("background.jpg") center 43%/cover no-repeat;
+ animation:zoom 20s ease-in-out infinite alternate;
+}
+.hero:before{
+ content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(115deg,transparent 25%,#ffffff08 43%,#ffffff60 50%,#ffffff08 57%,transparent 75%);
+ transform:translateX(-120%);
+ animation:shine 8s ease-in-out infinite;
+}
+@keyframes zoom{to{transform:scale(1.14) translateY(-5px);filter:brightness(1.12)}}
+@keyframes shine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 
-.hero::after {
-  content:"";
-  position:absolute;
-  inset:-5%;
-  z-index:-2;
-  background:
-    linear-gradient(to bottom,
-      #0002 0%,
-      #0002 45%,
-      #080b10 100%),
-    url("background.jpg") center 43% / cover no-repeat;
-  animation:liquidZoom 18s ease-in-out infinite alternate;
+.hero-glow{
+ position:absolute;z-index:0;right:-90px;top:15%;
+ width:240px;height:240px;border-radius:50%;
+ border:1px solid #ffffff25;
+ box-shadow:0 0 50px #a78bfa20,inset 0 0 50px #ffffff10;
+ animation:rotate 20s linear infinite;
 }
+.hero-glow:before,.hero-glow:after{
+ content:"";position:absolute;inset:25px;
+ border:1px solid #ffffff20;border-radius:50%;
+}
+.hero-glow:after{inset:55px;border-color:#a78bfa50}
+@keyframes rotate{to{transform:rotate(360deg)}}
 
-@keyframes liquidZoom {
-  0% {
-    transform:scale(1);
-    filter:brightness(.8) contrast(1.1);
-  }
-  50% {
-    transform:scale(1.08) translateY(-8px);
-    filter:brightness(1.08) contrast(1.2);
-  }
-  100% {
-    transform:scale(1.14) translateY(4px);
-    filter:brightness(.9) contrast(1.15);
-  }
+.particle{
+ position:absolute;z-index:2;width:3px;height:3px;
+ background:white;border-radius:50%;
+ box-shadow:0 0 13px 3px #ffffff90;
+ animation:float 5s ease-in-out infinite;
 }
-
-/* CHROME SHINE */
-.hero::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background:linear-gradient(
-    115deg,
-    transparent 20%,
-    #ffffff08 38%,
-    #ffffff65 50%,
-    #ffffff08 62%,
-    transparent 80%
-  );
-  transform:translateX(-120%);
-  animation:chromeShine 7s ease-in-out infinite;
+@keyframes float{
+ 50%{transform:translateY(-35px);opacity:1}
+ 0%,100%{opacity:.2}
 }
-
-@keyframes chromeShine {
-  0%,55% {transform:translateX(-120%);}
-  100% {transform:translateX(120%);}
+.hero-content{position:relative;z-index:3;animation:reveal 1.2s ease both}
+@keyframes reveal{
+ from{opacity:0;transform:translateY(30px);filter:blur(8px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-
-/* HERO CONTENT */
-.hero-content {
-  position:relative;
-  z-index:3;
-  animation:heroReveal 1.5s ease both;
+.eyebrow{font-size:10px;letter-spacing:4px;color:#d4d4df;margin-bottom:15px}
+.hero h1{
+ font-size:clamp(55px,14vw,90px);font-weight:900;
+ letter-spacing:-5px;line-height:1;
+ background:linear-gradient(110deg,#fff,#888b99,#fff,#c4b5fd);
+ background-size:250%;
+ color:transparent;-webkit-background-clip:text;background-clip:text;
+ filter:drop-shadow(0 0 20px #ffffff30);
+ animation:metal 6s linear infinite,levitate 4s ease-in-out infinite;
 }
-
-@keyframes heroReveal {
-  from {
-    opacity:0;
-    transform:translateY(35px);
-    filter:blur(10px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-    filter:blur(0);
-  }
+@keyframes metal{to{background-position:250% center}}
+@keyframes levitate{50%{transform:translateY(-7px)}}
+.hero p{
+ font-size:12px;line-height:1.9;color:#dedee8;
+ margin-top:18px;max-width:310px;text-shadow:0 2px 12px #000;
 }
-
-.eyebrow {
-  font-size:10px;
-  letter-spacing:4px;
-  color:#e2e8f0;
-  margin-bottom:13px;
+.hero-tag{
+ display:inline-block;margin-top:20px;padding:11px 17px;
+ border:1px solid #ffffff65;border-radius:12px;
+ background:#ffffff13;backdrop-filter:blur(12px);
+ font-size:10px;letter-spacing:2px;color:white;
+ text-decoration:none;transition:.3s;
 }
-
-.hero h1 {
-  font-size:clamp(45px,12vw,76px);
-  font-weight:800;
-  letter-spacing:-4px;
-  line-height:1;
-  background:linear-gradient(110deg,#fff,#9ca3af,#fff);
-  background-size:200%;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  filter:drop-shadow(0 0 15px #ffffff35);
-  animation:titleFloat 4s ease-in-out infinite,
-            metal 5s linear infinite;
-}
-
-@keyframes titleFloat {
-  0%,100% {transform:translateY(0);}
-  50% {transform:translateY(-7px);}
-}
-
-@keyframes metal {
-  to {background-position:200% center;}
-}
-
-.hero p {
-  margin-top:15px;
-  color:#e2e8f0;
-  font-size:12px;
-  line-height:1.8;
-  max-width:330px;
-  text-shadow:0 2px 8px #000;
-}
-
-/* PARTICLES */
-.particle {
-  position:absolute;
-  z-index:2;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:white;
-  box-shadow:0 0 12px 3px #ffffff80;
-  pointer-events:none;
-  animation:particleFloat 6s ease-in-out infinite;
-}
-
-@keyframes particleFloat {
-  0%,100% {
-    opacity:.1;
-    transform:translateY(15px);
-  }
-  50% {
-    opacity:.9;
-    transform:translateY(-35px);
-  }
-}
+.hero-tag:active{transform:scale(.95);background:#a78bfa40}
 
 /* MAIN */
-main {
-  max-width:850px;
-  margin:auto;
-  padding:5px 20px 125px;
+main{max-width:850px;margin:auto;padding:5px 20px 150px}
+.page{display:none}
+.page.active{display:block;animation:pageIn .45s ease both}
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(18px);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-
-.page {display:none;}
-
-.page.active {
-  display:block;
-  animation:pageIn .5s ease both;
+.section-top{
+ display:flex;justify-content:space-between;align-items:end;
+ margin:25px 0 7px;
 }
+.section-heading{font-size:25px;letter-spacing:-1.2px}
+.section-number{font-size:10px;color:#a78bfa;letter-spacing:2px}
+.description{font-size:12px;color:var(--muted);line-height:1.8}
 
-@keyframes pageIn {
-  from {
-    opacity:0;
-    transform:translateY(18px);
-    filter:blur(5px);
-  }
-  to {
-    opacity:1;
-    transform:translateY(0);
-    filter:blur(0);
-  }
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:19px}
+.card{
+ position:relative;overflow:hidden;padding:20px;
+ border:1px solid var(--border);border-radius:20px;
+ background:linear-gradient(140deg,rgba(255,255,255,.12),rgba(255,255,255,.025));
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ box-shadow:inset 0 1px #ffffff18,0 15px 35px #0004;
+ transition:transform .3s,border-color .3s;
+ animation:cardIn .6s ease both;
 }
-
-.section-heading {
-  font-size:24px;
-  letter-spacing:-1px;
-  margin:22px 0 16px;
+.card:before{
+ content:"";position:absolute;top:0;left:-120%;
+ width:65%;height:100%;
+ background:linear-gradient(100deg,transparent,#ffffff12,transparent);
+ transform:skewX(-20deg);transition:.8s;
+ pointer-events:none;
 }
-
-.description {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
+.card:hover:before{left:150%}
+.card:hover{transform:translateY(-5px);border-color:#c4b5fd80}
+@keyframes cardIn{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-/* LIQUID GLASS CARDS */
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:16px;
+.icon{font-size:25px;margin-bottom:16px;color:#d9c8ff}
+.card h3{font-size:14px;margin-bottom:8px}
+.card p{font-size:11px;line-height:1.8;color:var(--muted)}
+.wide{margin-top:13px}
+.gallery-item{
+ min-height:135px;border-radius:19px;display:grid;place-items:center;
+ background:linear-gradient(135deg,#41434c,#171720 65%,#30243e);
+ border:1px solid #ffffff25;font-size:11px;letter-spacing:3px;
+ position:relative;overflow:hidden;
 }
-
-.card {
-  position:relative;
-  overflow:hidden;
-  padding:20px;
-  border-radius:19px;
-  background:linear-gradient(
-    135deg,
-    rgba(255,255,255,.12),
-    rgba(255,255,255,.035)
-  );
-  border:1px solid var(--line);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  box-shadow:
-    inset 0 1px 1px #ffffff15,
-    0 10px 30px #0003;
-  transition:transform .35s,border-color .35s;
-  animation:cardIn .65s ease both;
+.gallery-item:after{
+ content:"";position:absolute;width:100px;height:100px;
+ border:1px solid #ffffff30;border-radius:50%;
+ box-shadow:0 0 30px #a78bfa20;
 }
-
-@keyframes cardIn {
-  from {opacity:0;transform:translateY(20px);}
-  to {opacity:1;transform:translateY(0);}
+.social{
+ display:flex;align-items:center;justify-content:space-between;
+ text-decoration:none;color:white;margin-top:13px;
 }
+.social small{font-size:11px;color:var(--muted)}
+.arrow{font-size:23px;color:#c4b5fd}
 
-.card:hover {
-  transform:translateY(-5px);
-  border-color:#ffffff65;
+/* NAVIGATION */
+nav{
+ position:fixed;z-index:20;left:50%;
+ transform:translateX(-50%);
+ bottom:calc(14px + env(safe-area-inset-bottom));
+ width:calc(100% - 22px);max-width:570px;
+ display:flex;justify-content:space-around;align-items:center;
+ padding:10px 5px;border:1px solid #ffffff35;border-radius:23px;
+ background:rgba(24,24,34,.76);
+ backdrop-filter:blur(25px) saturate(160%);
+ -webkit-backdrop-filter:blur(25px) saturate(160%);
+ box-shadow:0 12px 40px #0009,inset 0 1px #ffffff25;
 }
-
-.card .icon {
-  font-size:25px;
-  margin-bottom:13px;
+nav button{
+ flex:1;border:0;background:transparent;color:#9999a8;
+ padding:9px 1px;border-radius:14px;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:5px;
+ font-family:inherit;transition:.3s;
 }
-
-.card h3 {
-  font-size:14px;
-  margin-bottom:8px;
+.nav-icon{font-size:18px}
+.nav-label{font-size:9px}
+nav button.active{
+ color:white;background:linear-gradient(135deg,#a78bfa35,#ffffff12);
+ box-shadow:inset 0 0 15px #a78bfa12;
 }
+nav button.active .nav-icon{color:#d6c4ff;animation:navFloat 2s infinite}
+@keyframes navFloat{50%{transform:translateY(-3px)}}
 
-.card p {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
+/* GREY AI */
+.grey-ai{
+ position:fixed;right:15px;
+ bottom:calc(105px + env(safe-area-inset-bottom));
+ z-index:30;display:flex;align-items:center;gap:11px;
+ padding:12px 16px;color:white;text-decoration:none;
+ border:1px solid #c4b5fd65;border-radius:19px;
+ background:linear-gradient(135deg,rgba(75,59,105,.88),rgba(17,17,25,.94));
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:0 5px 30px #0009,0 0 18px #a78bfa20,inset 0 1px #ffffff35;
+ animation:aiFloat 3s ease-in-out infinite;
 }
-
-.wide {margin-top:13px;}
-
-/* GALLERY */
-.gallery-item {
-  height:130px;
-  border-radius:17px;
-  display:grid;
-  place-items:center;
-  color:#e2e8f0;
-  font-size:11px;
-  letter-spacing:2px;
-  background:linear-gradient(135deg,#303943,#111820);
-  border:1px solid #ffffff25;
-}
-
-/* SOCIAL */
-.social {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:white;
-  text-decoration:none;
-  margin-top:12px;
-}
-
-.social small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-.arrow {
-  font-size:22px;
-  color:#e2e8f0;
-}
-
-/* LIQUID GLASS NAVIGATION */
-nav {
-  position:fixed;
-  z-index:20;
-  bottom:calc(15px + env(safe-area-inset-bottom));
-  left:50%;
-  transform:translateX(-50%);
-  width:calc(100% - 24px);
-  max-width:570px;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  padding:10px 5px;
-  border:1px solid #ffffff35;
-  border-radius:22px;
-  background:rgba(35,40,48,.58);
-  backdrop-filter:blur(25px) saturate(160%);
-  -webkit-backdrop-filter:blur(25px) saturate(160%);
-  box-shadow:
-    0 12px 40px #0009,
-    inset 0 1px 1px #ffffff25;
-}
-
-nav button {
-  flex:1;
-  border:0;
-  background:transparent;
-  color:#aeb5bf;
-  padding:8px 1px;
-  border-radius:13px;
-  cursor:pointer;
-  transition:.3s ease;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  font-family:inherit;
-}
-
-nav button .nav-icon {
-  font-size:18px;
-  line-height:1;
-}
-
-nav button .nav-label {
-  font-size:9px;
-}
-
-nav button.active {
-  color:white;
-  background:#ffffff1c;
-  box-shadow:inset 0 0 15px #ffffff10;
-}
-
-nav button.active .nav-icon {
-  animation:navFloat 1.8s ease-in-out infinite;
-}
-
-@keyframes navFloat {
-  0%,100% {transform:translateY(0);}
-  50% {transform:translateY(-3px);}
-}
+.ai-icon{font-size:26px;color:#e0cfff;text-shadow:0 0 13px #a78bfa}
+.grey-ai strong{display:block;font-size:12px;letter-spacing:1px}
+.grey-ai small{display:block;font-size:9px;color:#c8bddc;margin-top:3px}
+.ai-arrow{font-size:19px}
+@keyframes aiFloat{50%{transform:translateY(-5px)}}
 
 /* FOOTER */
-footer {
-  padding:20px 0 15px;
-  text-align:center;
-  color:#777f8b;
-  font-size:10px;
-  letter-spacing:1px;
-  line-height:2;
+footer{
+ padding:25px 0 15px;text-align:center;
+ color:#777786;font-size:10px;letter-spacing:1.5px;line-height:2.2;
 }
+footer span{color:#c4b5fd}
 
-footer span {color:white;}
-
-@media(max-width:370px) {
-  nav button .nav-label {font-size:8px;}
-  nav button .nav-icon {font-size:16px;}
-  .card {padding:15px;}
+@media(max-width:370px){
+ nav button .nav-label{font-size:8px}
+ nav button .nav-icon{font-size:16px}
+ .card{padding:15px}
+ .grey-ai{right:12px}
 }
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms !important;
-    transition-duration:.01ms !important;
-    scroll-behavior:auto !important;
-  }
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
@@ -449,257 +257,135 @@ footer span {color:white;}
 <body>
 
 <header>
-  <div class="logo">GREY<span>.</span></div>
-  <div class="status">● DIGITAL SPACE</div>
+ <div class="logo">GREY<span>.</span></div>
+ <div class="status">● DIGITAL SPACE</div>
 </header>
 
-<!-- LIQUID METAL HERO -->
 <section class="hero">
+ <div class="hero-glow"></div>
+ <span class="particle" style="top:20%;left:15%"></span>
+ <span class="particle" style="top:40%;left:75%;animation-delay:2s"></span>
+ <span class="particle" style="top:65%;left:45%;animation-delay:4s"></span>
+ <span class="particle" style="top:25%;left:90%;animation-delay:1s"></span>
+ <span class="particle" style="top:75%;left:20%;animation-delay:3s"></span>
 
-  <span class="particle" style="top:20%;left:15%"></span>
-  <span class="particle" style="top:40%;left:75%;animation-delay:2s"></span>
-  <span class="particle" style="top:65%;left:45%;animation-delay:4s"></span>
-  <span class="particle" style="top:25%;left:90%;animation-delay:1s"></span>
-  <span class="particle" style="top:75%;left:20%;animation-delay:3s"></span>
-
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO MY WORLD</div>
-    <h1>GREY.</h1>
-    <p>
-      Beyond ordinary.<br>
-      A personal space to explore my world,
-      creativity and digital identity.
-    </p>
-  </div>
+ <div class="hero-content">
+  <div class="eyebrow">◆ PERSONAL WEBSITE</div>
+  <h1>GREY.</h1>
+  <p>Welcome to my world.<br>A personal space for creativity, technology and digital identity.</p>
+  <a href="#home" class="hero-tag" onclick="showPage('home',document.querySelector('nav button'))">EXPLORE MORE ↗</a>
+ </div>
 </section>
 
 <main>
 
-<!-- HOME -->
 <section id="home" class="page active">
-  <h2 class="section-heading">Discover My World.</h2>
-  <p class="description">
-    Explore my profile, interests and digital creations.
-  </p>
-
-  <div class="grid">
-    <div class="card">
-      <div class="icon">◈</div>
-      <h3>About Me</h3>
-      <p>Get to know me better.</p>
-    </div>
-    <div class="card">
-      <div class="icon">✧</div>
-      <h3>Gallery</h3>
-      <p>My favorite moments.</p>
-    </div>
-    <div class="card">
-      <div class="icon">⌘</div>
-      <h3>Projects</h3>
-      <p>My digital creations.</p>
-    </div>
-    <div class="card">
-      <div class="icon">◎</div>
-      <h3>Social</h3>
-      <p>Find me online.</p>
-    </div>
-  </div>
+ <div class="section-top">
+  <h2 class="section-heading">Discover More.</h2>
+  <span class="section-number">01 / 06</span>
+ </div>
+ <p class="description">Explore my profile, interests and digital creations.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">◈</div><h3>About Me</h3><p>Get to know me better.</p></div>
+  <div class="card"><div class="icon">✧</div><h3>Gallery</h3><p>My favorite moments.</p></div>
+  <div class="card"><div class="icon">⌘</div><h3>Projects</h3><p>My digital creations.</p></div>
+  <div class="card"><div class="icon">◎</div><h3>Social</h3><p>Find me online.</p></div>
+ </div>
 </section>
 
-<!-- ABOUT -->
 <section id="about" class="page">
-  <h2 class="section-heading">About Me.</h2>
-
-  <div class="card">
-    <div class="icon">✦</div>
-    <h3>Hello, I'm GREY.</h3>
-    <p>
-      Welcome to my personal website.
-      This is a space where I share my interests,
-      creativity and digital world.
-    </p>
-  </div>
-
-  <div class="grid">
-    <div class="card">
-      <div class="icon">💻</div>
-      <h3>Technology</h3>
-      <p>Exploring the digital world.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🎧</div>
-      <h3>Music</h3>
-      <p>Music and inspiration.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🎨</div>
-      <h3>Creativity</h3>
-      <p>Creating new ideas.</p>
-    </div>
-    <div class="card">
-      <div class="icon">🌌</div>
-      <h3>My Style</h3>
-      <p>Dark, simple and futuristic.</p>
-    </div>
-  </div>
+ <div class="section-top"><h2 class="section-heading">About Me.</h2><span class="section-number">02 / 06</span></div>
+ <div class="card wide">
+  <div class="icon">✦</div><h3>Hello, I'm GREY.</h3>
+  <p>Welcome to my personal website. This is a space where I share my interests, creativity and digital world.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="icon">💻</div><h3>Technology</h3><p>Exploring the digital world.</p></div>
+  <div class="card"><div class="icon">🎧</div><h3>Music</h3><p>Music and inspiration.</p></div>
+  <div class="card"><div class="icon">🎨</div><h3>Creativity</h3><p>Creating new ideas.</p></div>
+  <div class="card"><div class="icon">🌌</div><h3>My Style</h3><p>Dark, simple and futuristic.</p></div>
+ </div>
 </section>
 
-<!-- GALLERY -->
 <section id="gallery" class="page">
-  <h2 class="section-heading">Gallery.</h2>
-  <p class="description">A collection of my favorite pictures.</p>
-
-  <div class="grid">
-    <div class="gallery-item">PHOTO 01</div>
-    <div class="gallery-item">PHOTO 02</div>
-    <div class="gallery-item">PHOTO 03</div>
-    <div class="gallery-item">PHOTO 04</div>
-  </div>
+ <div class="section-top"><h2 class="section-heading">Gallery.</h2><span class="section-number">03 / 06</span></div>
+ <p class="description">A collection of my favorite pictures.</p>
+ <div class="grid">
+  <div class="gallery-item">PHOTO 01</div>
+  <div class="gallery-item">PHOTO 02</div>
+  <div class="gallery-item">PHOTO 03</div>
+  <div class="gallery-item">PHOTO 04</div>
+ </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects" class="page">
-  <h2 class="section-heading">Projects.</h2>
-
-  <div class="card">
-    <div class="icon">🌐</div>
-    <h3>GREY Personal Website</h3>
-    <p>
-      My personal website built with HTML,
-      CSS and JavaScript.
-    </p>
-    <p style="margin-top:12px;color:#e2e8f0">
-      ● ONLINE
-    </p>
-  </div>
-
-  <div class="card wide">
-    <div class="icon">✧</div>
-    <h3>More Coming Soon</h3>
-    <p>New creations will appear here.</p>
-  </div>
+ <div class="section-top"><h2 class="section-heading">Projects.</h2><span class="section-number">04 / 06</span></div>
+ <div class="card wide">
+  <div class="icon">🌐</div><h3>GREY Personal Website</h3>
+  <p>My personal website built with HTML, CSS and JavaScript.</p>
+  <p style="margin-top:12px;color:#c4b5fd">● ONLINE</p>
+ </div>
+ <div class="card wide">
+  <div class="icon">✧</div><h3>More Coming Soon</h3><p>New creations will appear here.</p>
+ </div>
 </section>
 
-<!-- SOCIAL -->
 <section id="social" class="page">
-  <h2 class="section-heading">Social Media.</h2>
-  <p class="description">Connect with me online.</p>
+ <div class="section-top"><h2 class="section-heading">Social Media.</h2><span class="section-number">05 / 06</span></div>
+ <p class="description">Connect with me online.</p>
 
-  <a class="card social"
-     href="https://instagram.com/rezkrnwanz/"
-     target="_blank" rel="noopener noreferrer">
-    <div>
-      <div class="icon">◎</div>
-      <h3>Instagram</h3>
-      <small>@rezkrnwanz</small>
-    </div>
-    <span class="arrow">↗</span>
-  </a>
-
-  <a class="card social"
-     href="https://tiktok.com/@ndr0ys2"
-     target="_blank" rel="noopener noreferrer">
-    <div>
-      <div class="icon">♪</div>
-      <h3>TikTok</h3>
-      <small>@ndr0ys2</small>
-    </div>
-    <span class="arrow">↗</span>
-  </a>
-
-  <a class="card social"
-     href="https://github.com/reyzgoww-bot"
-     target="_blank" rel="noopener noreferrer">
-    <div>
-      <div class="icon">⌘</div>
-      <h3>GitHub</h3>
-      <small>@reyzgoww-bot</small>
-    </div>
-    <span class="arrow">↗</span>
-  </a>
+ <a class="card social" href="https://instagram.com/rezkrnwanz/" target="_blank" rel="noopener noreferrer">
+  <div><div class="icon">◎</div><h3>Instagram</h3><small>@rezkrnwanz</small></div><span class="arrow">↗</span>
+ </a>
+ <a class="card social" href="https://tiktok.com/@ndr0ys2" target="_blank" rel="noopener noreferrer">
+  <div><div class="icon">♪</div><h3>TikTok</h3><small>@ndr0ys2</small></div><span class="arrow">↗</span>
+ </a>
+ <a class="card social" href="https://github.com/reyzgoww-bot" target="_blank" rel="noopener noreferrer">
+  <div><div class="icon">⌘</div><h3>GitHub</h3><small>@reyzgoww-bot</small></div><span class="arrow">↗</span>
+ </a>
 </section>
 
-<!-- CONTACT -->
 <section id="contact" class="page">
-  <h2 class="section-heading">Contact.</h2>
-
-  <div class="card">
-    <div class="icon">✉</div>
-    <h3>Let's Connect.</h3>
-    <p>
-      Find me through my social media accounts
-      and let's connect.
-    </p>
-    <a href="https://instagram.com/rezkrnwanz/"
-       target="_blank" rel="noopener noreferrer"
-       style="display:inline-block;margin-top:18px;
-       color:white;text-decoration:none;
-       border:1px solid #ffffff55;padding:12px 17px;
-       border-radius:12px;font-size:11px;">
-       CONTACT ME ↗
-    </a>
-  </div>
+ <div class="section-top"><h2 class="section-heading">Contact.</h2><span class="section-number">06 / 06</span></div>
+ <div class="card wide">
+  <div class="icon">✉</div><h3>Let's Connect.</h3>
+  <p>Find me through my social media accounts and let's connect.</p>
+  <a href="https://instagram.com/rezkrnwanz/" target="_blank" rel="noopener noreferrer" class="hero-tag">CONTACT ME ↗</a>
+ </div>
 </section>
 
 <footer>
-  MADE WITH <span>♥</span> BY GREY<br>
-  © 2026 GREY. ALL RIGHTS RESERVED.
+ MADE WITH <span>♥</span> BY GREY<br>
+ © 2026 GREY. ALL RIGHTS RESERVED.
 </footer>
-
 </main>
 
-<!-- BOTTOM NAVIGATION -->
+<!-- GREY AI -->
+<a class="grey-ai" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+ <span class="ai-icon">✧</span>
+ <span><strong>GREY AI</strong><small>Powered by ChatGPT</small></span>
+ <span class="ai-arrow">↗</span>
+</a>
+
+<!-- NAVIGATION -->
 <nav>
-  <button class="active" onclick="showPage('home',this)">
-    <span class="nav-icon">⌂</span>
-    <span class="nav-label">Home</span>
-  </button>
-
-  <button onclick="showPage('about',this)">
-    <span class="nav-icon">◉</span>
-    <span class="nav-label">About</span>
-  </button>
-
-  <button onclick="showPage('gallery',this)">
-    <span class="nav-icon">▧</span>
-    <span class="nav-label">Gallery</span>
-  </button>
-
-  <button onclick="showPage('projects',this)">
-    <span class="nav-icon">▤</span>
-    <span class="nav-label">Projects</span>
-  </button>
-
-  <button onclick="showPage('social',this)">
-    <span class="nav-icon">◎</span>
-    <span class="nav-label">Social</span>
-  </button>
-
-  <button onclick="showPage('contact',this)">
-    <span class="nav-icon">✉</span>
-    <span class="nav-label">Contact</span>
-  </button>
+ <button class="active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span><span class="nav-label">Home</span></button>
+ <button onclick="showPage('about',this)"><span class="nav-icon">◉</span><span class="nav-label">About</span></button>
+ <button onclick="showPage('gallery',this)"><span class="nav-icon">▧</span><span class="nav-label">Gallery</span></button>
+ <button onclick="showPage('projects',this)"><span class="nav-icon">▤</span><span class="nav-label">Projects</span></button>
+ <button onclick="showPage('social',this)"><span class="nav-icon">◎</span><span class="nav-label">Social</span></button>
+ <button onclick="showPage('contact',this)"><span class="nav-icon">✉</span><span class="nav-label">Contact</span></button>
 </nav>
 
 <script>
-function showPage(id, button) {
-  document.querySelectorAll('.page').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  document.getElementById(id).classList.add('active');
-  button.classList.add('active');
-
-  window.scrollTo({
-    top:0,
-    behavior:'smooth'
-  });
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(page) page.classList.add('active');
+ if(button) button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
-
 </body>
 </html>
